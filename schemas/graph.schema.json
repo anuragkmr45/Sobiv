@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "root": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Canonical repo-relative POSIX path; runtime checker enforces path boundaries."
+          }
+        },
+        "required": [
+          "id",
+          "root"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "minLength": 1
+          },
+          "consumer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Canonical repo-relative POSIX path; runtime checker enforces path boundaries."
+          }
+        },
+        "required": [
+          "provider",
+          "consumer",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "modules",
+    "edges"
+  ],
+  "additionalProperties": false
+}

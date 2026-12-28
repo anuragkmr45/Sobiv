@@ -1,0 +1,6 @@
+# Discovery edge cases
+- Git: use exact checkout root and NUL-delimited tracked/untracked output. Do not confuse HEAD or index with dirty contents. Record sparse missing paths; a submodule Gitlink is an external boundary unless authorized. Do not fetch or initialize it. For non-Git, bound traversal and report all pruned directory names/reasons.
+- Monorepos: compare workspace globs, native build targets, deployable services and shared contract consumers. A package manifest is a candidate, not proof of an independent service. Inspect source outside package roots. Use native graph tooling only if reviewed and authorized.
+- Runtime edges: configuration, reflection, plugin registries, event topics, generated clients, foreign-language bindings and external consumers may not appear in static imports. Do not label them resolved without evidence.
+- Path coverage: inventory is names only. Record INSPECTED with exact source locator, NOT_INSPECTED with reason, EXCLUDED, UNREADABLE, NOT_MATERIALIZED or BOUNDARY. Use compact summaries with explicit counts. Known gaps are not verified coverage.
+- Context: begin with scoped requirements and manifests, then symbols/callers/tests; widen at high-risk or unknown boundaries. Cache only nonsecret derived facts with snapshot and source fingerprints; invalidate on changed inputs or uncertain state.

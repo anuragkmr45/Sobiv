@@ -1,0 +1,16 @@
+---
+name: review-change
+description: Review a proposed or existing change for concrete regressions, affected callers, compatibility and missing verification.
+---
+
+# Review a change
+
+Use the [project guide](../../../AGENTS.md). Keep the review read-only. Establish the requested comparison and separate unrelated local work.
+
+1. Summarize the behavior that should stay the same and what should change. Identify the consumer of each affected interface.
+2. Follow the changed path through one normal case and one adverse case. Consider invalid input, missing authorization, stale state, retries, error handling and existing data only where relevant.
+3. Compare code, tests, documentation and configuration. For a public contract, check how an older consumer would respond. For a migration, check the documented recovery path without running it on a live store.
+4. Use a focused non-mutating check if available. Keep actual results separate from predicted outcomes.
+5. Report findings in order of impact. For each issue give the location, triggering condition, user-visible effect and a test that would expose it. If there is no supported finding, say so and list the gaps.
+
+Do not infer permission to modify files, approve, merge or publish from a review request.

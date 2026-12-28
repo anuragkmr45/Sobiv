@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "claim": {
+        "type": "string",
+        "minLength": 1
+      },
+      "classification": {
+        "enum": [
+          "DOCUMENTED_ONLY",
+          "DECLARED",
+          "SOURCE_VERIFIED",
+          "TEST_VERIFIED",
+          "RUNTIME_VERIFIED",
+          "INFERRED",
+          "PLANNED",
+          "UNKNOWN"
+        ]
+      },
+      "locators": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Canonical repo-relative POSIX path; runtime checker enforces path boundaries."
+            },
+            "symbol": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "snapshot": {
+        "type": "string",
+        "minLength": 1
+      },
+      "environment": {
+        "type": "string",
+        "minLength": 1
+      },
+      "observation": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "id",
+      "claim",
+      "classification",
+      "locators",
+      "snapshot"
+    ],
+    "additionalProperties": false
+  }
+}

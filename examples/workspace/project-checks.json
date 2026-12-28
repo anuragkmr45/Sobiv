@@ -1,0 +1,33 @@
+{
+  "modules": {
+    "packages/quantity": [],
+    "apps/cart": [
+      "packages/quantity"
+    ],
+    "apps/receipt": [
+      "apps/cart"
+    ]
+  },
+  "required_paths": [
+    "packages/quantity/quantity.mjs",
+    "apps/cart/cart.mjs",
+    "apps/receipt/receipt.mjs",
+    "tests/orders.test.mjs",
+    "examples.md"
+  ],
+  "json_keys": [
+    {
+      "file": "package.json",
+      "keys": [
+        "scripts",
+        "test"
+      ]
+    },
+    {
+      "file": "packages/quantity/limits.json",
+      "keys": [
+        "maxUnits"
+      ]
+    }
+  ]
+}

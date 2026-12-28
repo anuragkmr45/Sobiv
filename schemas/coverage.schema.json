@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Canonical repo-relative POSIX path; runtime checker enforces path boundaries."
+      },
+      "status": {
+        "enum": [
+          "INVENTORIED",
+          "INSPECTED",
+          "NOT_INSPECTED",
+          "EXCLUDED",
+          "UNREADABLE",
+          "NOT_MATERIALIZED",
+          "BOUNDARY",
+          "SYMLINK"
+        ]
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 1
+      },
+      "evidence": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "required": [
+      "path",
+      "status",
+      "reason"
+    ],
+    "additionalProperties": false
+  }
+}

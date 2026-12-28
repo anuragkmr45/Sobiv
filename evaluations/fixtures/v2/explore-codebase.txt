@@ -1,0 +1,16 @@
+---
+name: explore-codebase
+description: Map an unfamiliar checkout, distinguish modules from folders and report what was inspected and what remains unknown.
+---
+
+# Map the project
+
+Follow the [root guide](../../../AGENTS.md) and applicable local instructions. Default to a read-only discovery pass. Use summaries and targeted searches before opening long files.
+
+1. Confirm the root, revision or supplied snapshot, local changes and scope. With Git, inspect tracked paths, non-ignored untracked paths and submodule boundaries. Without Git, inventory local names and record unavailable history. Avoid opening secrets. Record generated, vendor, cache, binary, inaccessible and excluded areas with reasons.
+2. Compare workspace declarations with manifests, build directories, services, entry points, migrations, schemas and CI jobs. Account for source outside declared packages. A manifest is a candidate boundary. Confirm actual ownership from the build, routing or runtime configuration.
+3. For each relevant module, locate its purpose, entry point, upstream dependencies, known consumers, test locations and working directory. Cite file paths and symbols. Distinguish inferred ownership from declared dependencies. Include asynchronous and configuration-driven edges.
+4. Trace the highest-impact requested flow to a success and a failure. Resolve contradictory docs using source, test and runtime evidence. Keep business requirements separate from observed implementation gaps.
+5. Summarize discovered modules, inspected modules, uninspected areas, exclusions, workflows traced, checks run and unanswered questions. Never infer a percentage of behavior covered from the file count.
+
+For an empty project, capture the confirmed goal and open decisions. For a very large one, report scope in batches and retain a short list of unresolved boundaries. Update an existing map only when editing guidance is in scope.

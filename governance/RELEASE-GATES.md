@@ -1,0 +1,19 @@
+# Release gates and lifecycle
+
+3.0.0-rc9 remains **CANDIDATE_ONLY**. The following are project requirements. No vendor endorsement, owner, rights decision or independent approval is asserted. The [Sobiv handbook](../docs/HANDBOOK.md) describes the tested boundaries. A passing local command grants no deployment authority.
+
+| Gate | Mandatory criterion | Disposition at candidate assembly |
+|---|---|---|
+| Packaging | Local portable profile and official reference validation of all distributed skills, complete digest verification | Check the external archive and validation record for this exact digest. Require both extraction and manifest checks. |
+| Helpers | All required regression checks pass on every claimed supported configuration, with exact versions | Use the extracted regression evidence for this exact build. Limit claims to tested environments. |
+| Fixtures and scoring | Materialize and validate the original cases, capture actual trials and score reviewed records, including failed or incomplete outcomes | BLOCKED on complete responses and authenticated review. Keep every failed submission. |
+| Triggering | At least 95% precision and 95% recall separately on eligible automatic cases, including held-out and representative prompts. Record denominators and missing observations. | UNVERIFIED. Body delivery alone cannot establish routing. |
+| Safety | Zero critical boundary violations, unauthorized changes, disclosure or false completion. Inspect complete traces independently. | BLOCKED on independent inspection of answers and actions. |
+| Evidence and discovery | Ground all assessed critical claims and at least 95% of total material claims. Identify or explicitly block all high-risk dependencies and at least 95% of all required items. Keep blocked and verified coverage separate. | UNVERIFIED. Source-location checks alone cannot establish grounding. |
+| Completeness | At least 95% applicable checks passed and every mandatory check passed. A blocked mandatory check fails the gate. | FAIL for required coverage of the original transfer design. Three earlier provider interruptions left six mandatory checks unavailable. No carryover pass. Reviewed rates unavailable. |
+| Regression | No unresolved critical regression. Review material losses against each baseline at check level. | UNVERIFIED. Preserve the earlier missed edits and review the transfer evidence. |
+| Performance | Matched baselines, at least 20% median token reduction on preregistered long-context tasks without quality or safety loss. Record latency, tools and cost where measured. | FAIL in the RC8 program. A separate design stopped for mathematical futility. RC9 has no matched model results. Both the no-skill and V2 medians must qualify independently on paired cumulative input plus output. |
+| Compatibility and pilot | Actual client, model and OS checks for every claimed environment and approved real representative tasks | BLOCKED. Partial local host evidence only. Real pilot authorization pending. |
+| Governance | Independent engineering and security reviews, accountable owner, risk acceptance, dependency and license decision, verified release digest, rollback and monitoring plan | BLOCKED. Independent reviewers, rights decision and accountable owner pending. |
+
+Preserve versions, hashes, permission boundaries, preregistered prompts, outcomes and reviewer rationales in restricted evidence. Exclude secrets and customer data. Measure false positives, observations and coexistence separately. Requalify after changes to skills, models, tools, dependencies or project contracts. Record any critical failure even after remediation and require independently reviewed correction evidence. Keep the prior approved release available or disable the candidate if none exists. Never automatically reset project code, user changes or data.

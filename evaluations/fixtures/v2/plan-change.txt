@@ -1,0 +1,16 @@
+---
+name: plan-change
+description: Turn a request into acceptance criteria and a scoped implementation plan across modules, contracts and consumers.
+---
+
+# Plan a change
+
+Read the [root guide](../../../AGENTS.md) and applicable package rules. Planning alone leaves files unchanged.
+
+1. Separate explicit requirements, assumptions, known constraints and optional ideas. Preserve the user's scope. Record one observable success, one failure and one existing behavior that must remain true.
+2. Locate each owning interface, implementation, tests and current documentation. Use existing issue or requirement IDs. Tie each criterion to a proposed verification method. Label missing evidence.
+3. Trace inputs, outputs, shared code, generated clients, configuration, data formats, asynchronous events and downstream users where relevant. A package graph can omit runtime consumers. Treat unresolved boundaries as risks.
+4. Sequence the smallest coherent changes. Include compatibility, data recovery and rollout constraints if relevant. Identify which examples, contract definitions and guides will need attention.
+5. Present requirements, affected paths and consumers, proposed steps, safe tests, unresolved choices and explicit exclusions. Make reversible assumptions visible. Ask only for decisions that materially change the work.
+
+If a requirement conflicts with a safety rule, document the conflict and stop the affected action until resolved. Never claim an intended check has passed.

@@ -1,0 +1,167 @@
+# Install Sobiv locally
+
+Use an authorized, disposable project on a trusted workstation. Stop the client during file changes. Keep the toolkit and backups outside the target and any skill search path. Never point the installer at a home directory, a global configuration directory or a live checkout.
+
+## What you need
+
+- **To read a skill**, a Markdown viewer and the complete folder. There is no runtime dependency.
+- **For the installer**, a verified complete kit or source checkout and CPython. Local checks cover 3.12.12 and 3.14.2 on macOS 26.5.2, Apple Silicon. The `-ISB` flags isolate the interpreter, skip site packages and suppress bytecode. Use `python3` from the reviewed installation.
+- **For explicit discovery**, the local result covers Codex CLI 0.178.0 with process-level registration. Other clients, versions, platforms and default automatic selection remain unqualified.
+- **For the optional cart test**, Node.js 24.12.0 was tested. The sample declares Node.js 20 or later. Git 2.50.1 was used for source checks.
+
+## Obtain and verify the kit
+
+The intended upstream is [anuragkmr45/Sobiv](https://github.com/anuragkmr45/Sobiv). Availability and redistribution depend on owner approval. Use an approved local copy until the reviewed commit is available there. These instructions assume a clean, stationary, user-owned copy. Do not install dependencies or run code from the project being inspected.
+
+**Source checkout.** From the repository root check `git rev-parse HEAD` against the full commit ID supplied through a trusted channel. Check `git status --short --untracked-files=all` and `git ls-files --others --ignored --exclude-standard`. Investigate any unexpected files, links, submodules, filters or modifications before using the tools.
+
+**Archives.** Choose `Sobiv-v3.0.0-rc9.zip` for everything or `Sobiv-v3.0.0-rc9-skills-only.zip` for Markdown alone. Obtain the exact approved SHA-256 separately. On macOS, for example, run
+
+```sh
+shasum -a 256 Sobiv-v3.0.0-rc9.zip
+unzip -tq Sobiv-v3.0.0-rc9.zip
+```
+
+Match the first result exactly. Inspect names, sizes and types before extraction. Reject duplicate or case-ambiguous members, escaping or absolute paths, links, devices, unexpected content and unreasonable sizes. Extract the verified archive with a trusted tool into an empty private directory. From inside its single top-level folder run
+
+```sh
+shasum -a 256 -c SHA256SUMS
+```
+
+Check exact membership as well. The full kit lists its files in [the source allowlist](../governance/source-files.txt). The portable kit has seven skill folders with eleven files total, plus `SHA256SUMS` at the archive root. The full kit includes the [registry](../governance/registry.json). An embedded manifest checks consistency. It cannot establish publisher identity.
+
+## Install one skill or all seven
+
+Start in the verified source or full kit root. The sample uses an existing, approved temporary directory designated by TMPDIR and resolves macOS path aliases. Keep it outside the kit and all discovery roots. For an existing authorized scratch project, set `PROJECT` to its physical absolute path after inspecting the project, applicable guides and ancestor catalogs. Never reuse a project with an active parent copy of the same skill.
+
+```sh
+PROJECT=$(mktemp -d "${TMPDIR:?}/sobiv.XXXXXXXX") && PROJECT=$(cd "$PROJECT" && pwd -P) || exit 1
+printf 'Project  %s\n' "$PROJECT"
+```
+
+Choose **one** of the following on an empty destination. To install a single skill with its linked resources, run
+
+```sh
+python3 -ISB tools/install.py "$PROJECT" --skill explore-codebase
+python3 -ISB tools/install.py "$PROJECT" --skill explore-codebase --check
+```
+
+For a separate project with all seven defaults, run
+
+```sh
+python3 -ISB tools/install.py "$PROJECT" --all
+python3 -ISB tools/install.py "$PROJECT" --all --check
+```
+
+The installer uses the pinned registry, validates selected source files and creates only missing directories and new files beneath `.agents/skills/`. It refuses occupied names, merged upgrades and linked destinations. It does not start Codex or change your Git index or global settings. Unrelated skills stay in place. `--check` verifies only the selected names and their resources. Keep a record outside discovery of the project, selected names, release, trusted digest and any prior state.
+
+**Portable archive.** In a clean, user-owned scratch project with checked ancestors and no `.agents` directory, run the following from the verified portable root. This stages one complete folder including `references/discovery.md`. It deliberately stops if the parent already exists.
+
+```sh
+(
+  set -eu
+  : "${PROJECT:?Set PROJECT to the verified scratch directory}"
+  mkdir -m 700 "$PROJECT/.agents"
+  mkdir -m 700 "$PROJECT/.agents/skills"
+  cp -R skills/explore-codebase "$PROJECT/.agents/skills/"
+  diff -r skills/explore-codebase "$PROJECT/.agents/skills/explore-codebase"
+)
+```
+
+For all seven in another clean project, create only `.agents`, then copy the verified `skills` directory as `.agents/skills` and compare it recursively. Do not install the toolkit root, evaluation fixtures, example guides or preview.
+
+## Check discovery
+
+Check these four outcomes separately.
+
+1. **Installed.** Run `--check` and compare selected paths with the [registry](../governance/registry.json). The single-skill example must include `.agents/skills/explore-codebase/SKILL.md` and its sibling `references/discovery.md`.
+2. **Discovered.** Open a fresh isolated client at the project root. Inspect its active skill list, paths and descriptions. For an otherwise empty catalog, expect the one selected name or exactly [these seven](../README.md#choose-a-skill). Stop on duplicates, mismatched versions, missing files or unexplained extra entries.
+3. **Explicitly invoked.** An example request in an authorized session is `$explore-codebase Map the quantity validator and its consumers. Read only.` Verify the actual selected procedure and evidence. Installation and discovery checks never submit this request.
+4. **Automatically activated.** An ordinary request without a name tests selection separately. A listed folder or body read alone cannot prove correct application. Automatic routing is unverified.
+
+### Explicit registration for Codex hosts
+
+The verified path uses the [Codex app-server protocol](https://learn.chatgpt.com/docs/app-server) with a **dedicated process** and empty private configuration. A consumer of this protocol can repeat the catalog check without a prompt or account. A regular interactive client may expose a different catalog. The earlier default prompt-rendering check exposed zero skills.
+
+Start an isolated, unauthenticated `codex --no-daemon app-server --stdio --strict-config` with network, unrelated roots, bundled skills, plugins and persistence disabled or isolated by the trusted host. Use a disposable home and state directory. Never start it against your normal settings for this check. Send one JSON message per line, waiting for each response before the next request. Replace `/absolute/project` with the same physical path in both requests, using a JSON encoder.
+
+```jsonl
+{"id":1,"method":"initialize","params":{"clientInfo":{"name":"sobiv_catalog","version":"1.0.0"},"capabilities":{"experimentalApi":true}}}
+{"method":"initialized"}
+{"id":2,"method":"skills/extraRoots/set","params":{"extraRoots":["/absolute/project/.agents/skills"]}}
+{"id":3,"method":"skills/list","params":{"cwds":["/absolute/project"],"forceReload":true}}
+```
+
+The set operation replaces this process's extra roots. Check `result.data` for the single requested working directory, no errors and the exact enabled paths. Entries may be reported with user scope because the host registered an extra root. Check each path and digest. Close stdin and wait for exit. These messages never start a thread or turn. Closing the process discards the registration. Consult the [host validation guide](HOST-VALIDATION.md) before broader claims.
+
+## Upgrade, remove and roll back
+
+Disable the client and optional helpers first. Confirm which folders you installed using your external record. A matching name or checksum by itself does not prove ownership. Stop on any local edit, additional file, alias, changed permissions or concurrent update. Use a new, private, empty backup directory outside all discovery roots on the same filesystem.
+
+**Remove or park a verified copy.** From the exact kit used for that install, select only the names you installed. This example parks one folder, without deletion. For seven use all seven registry names after `set --`. Keep the printed location.
+
+```sh
+: "${PROJECT:?Set PROJECT to the recorded project}"
+BACKUP=$(mktemp -d "$(dirname "$PROJECT")/sobiv-backup.XXXXXXXX") || exit 1
+printf 'Backup  %s\n' "$BACKUP"
+(
+  set -eu
+  set -- explore-codebase
+  for name do
+    python3 -ISB tools/install.py "$PROJECT" --skill "$name" --check
+  done
+  for name do
+    src="$PROJECT/.agents/skills/$name"
+    test ! -e "$BACKUP/$name" && test ! -L "$BACKUP/$name" || exit 1
+    mv -n "$src" "$BACKUP/$name"
+    test ! -e "$src"
+    diff -r "skills/$name" "$BACKUP/$name"
+  done
+)
+```
+
+Leave other skills, `AGENTS.md`, local changes and the parent directories alone. On uninstall, restart with no temporary registration and confirm the selected names disappeared.
+
+**Upgrade.** Verify and stage the new version separately first. Park the old set using its own trusted kit. For an older release without this script, compare every managed directory and mode against its approved original before moving anything. Never merge versions. Install from the new verified kit, recheck its digests and catalog and discard stale context receipts. A prior release needs separate approval for continued use.
+
+**Rollback.** Park the current unchanged candidate separately. Restore only the original verified backup into vacant paths. Use the same names as above and the original kit for verification. Inspect the backup for links, changed modes or new files before comparing content. The single-folder example assumes the recorded backup and project paths are still correct.
+
+```sh
+(
+  set -eu
+  : "${PROJECT:?Set PROJECT}" "${BACKUP:?Set BACKUP to the original backup}"
+  name=explore-codebase
+  dest="$PROJECT/.agents/skills/$name"
+  test ! -e "$dest" && test ! -L "$dest" || exit 1
+  test -d "$BACKUP/$name" && test ! -L "$BACKUP/$name" || exit 1
+  diff -r "skills/$name" "$BACKUP/$name"
+  mv -n "$BACKUP/$name" "$dest"
+  python3 -ISB tools/install.py "$PROJECT" --skill "$name" --check
+)
+```
+
+If interrupted, stay disabled. Compare the recorded names and trusted digests with the installed and parked trees before moving anything. Preserve partial copies, unknown files and all owner edits. Recover an intact approved version or leave it disabled. No project reset, stash or broad cleanup is needed.
+
+## Optional helpers
+
+Use an approved, isolated CPython environment for [static checks](TOOL-GUIDE.md), [context utilities](CONTEXT.md) and tests. Match [requirements](../requirements.txt) and the platform-specific [3.12](../governance/locks/runtime312.txt) or [3.14](../governance/locks/runtime314.txt) hashes. Supply independently verified wheels and installer. With a trusted, empty 3.14 environment on the tested platform and an approved local wheel directory, the offline preparation commands are
+
+```sh
+python -I -m pip install --no-index --find-links "$APPROVED_WHEELS" --only-binary=:all: --no-deps --require-hashes -r governance/locks/runtime314.txt
+python -I -m pip check
+```
+
+Use the matching lock for 3.12. Never run a missing setup step without authority. Keep the [official validator](HOST-VALIDATION.md) isolated. No Python packages are needed by the standalone skills or staging tool.
+
+## Troubleshooting
+
+| Symptom | Next check |
+| --- | --- |
+| Installer refuses the root | Resolve trusted temporary parents with `pwd -P`. Keep the project outside the kit. Inspect links and nested Git boundaries. |
+| Existing or changed skill | Compare to the original source, preserve edits and resolve ownership. Avoid an overlay copy. |
+| No skills or duplicates | Check project root, parent, global and explicit roots, version and enabled settings. Restart with one discovery path. Do not grant wider access. |
+| Missing resource | Compare the entire selected folder with the original release. A lone `SKILL.md` may be incomplete. |
+| Helper rejects an example subdirectory | Use `--filesystem` for an explicitly scoped file tree. For Git metadata use the exact authorized checkout root. |
+| Missing, skipped or stale tests | Report the affected criterion as blocked or unverified and preserve any actual failures. |
+
+See [operations](OPERATIONS.md) for recovery, revocation and incident handling.

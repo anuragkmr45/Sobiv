@@ -1,0 +1,37 @@
+# Local runtime and editor output
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+
+# Credentials and machine-local settings
+.env
+.env.*
+*.key
+*.pem
+*.p12
+/.agents/
+/.codex/
+/.claude/
+
+# Keep local evidence, reports and package output outside this repository.
+/evidence/
+/private/
+/reports/
+/results/
+/dist/
+/build/
+*.log
+*.zip
+*.tar.gz
+SHA256SUMS

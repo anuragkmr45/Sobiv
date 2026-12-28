@@ -1,0 +1,2 @@
+# Guidance template (replace placeholders; omit unknowns)
+Purpose: verified project purpose. Scope: relevant rules and boundaries. Navigation: modules, entry points and canonical requirements. Commands: actual definition, cwd, prerequisites, last observed result or not run. Invariants: approved policy, not inferred behavior. Handoff: diff, evidence and unresolved gaps. Link existing docs; do not create duplicates. Add module rules only where they differ.

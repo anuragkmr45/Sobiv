@@ -1,0 +1,16 @@
+---
+name: trace-flow
+description: Explain a project workflow or diagnose a symptom by following one input from its entry point to an observable outcome.
+---
+
+# Trace one flow
+
+Read the [project guide](../../../AGENTS.md). Keep a diagnosis read-only unless a fix was requested.
+
+1. Identify the user's action, input, expected result and observed result. For a new feature, distinguish existing behavior from the proposal.
+2. Locate one concrete entry point using a command name, screen label, route, event, public function or test. Inspect the closest example before expanding the search.
+3. Follow the value through validation, decisions, persistence and output where applicable. Record only the relevant symbols and file paths. At an external boundary, identify the contract and state what cannot be confirmed locally.
+4. Use a safe fixture or focused test to compare one normal case with a boundary case. Stop before a live write, privileged operation or private data access outside scope.
+5. Give the shortest supported explanation. Identify the last confirmed step, the first uncertain step and one way to test it.
+
+If the project has no runnable code, follow a documented use case to its acceptance criteria and identify what remains unimplemented.

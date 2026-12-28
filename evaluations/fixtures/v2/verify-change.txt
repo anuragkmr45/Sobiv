@@ -1,0 +1,14 @@
+---
+name: verify-change
+description: Check whether a change satisfies acceptance criteria, with focused tests, adverse cases and clear evidence limits.
+---
+
+# Verify a change
+
+Use the [root guide](../../../AGENTS.md) and applicable module instructions. Keep verification independent of the implementation summary. Avoid fixes during a verification-only request.
+
+1. Derive expected behavior from the request and maintained contracts. For each requirement, identify the source location, focused check, success signal and adverse case.
+2. Confirm the working directory, toolchain and prerequisites from project definitions. Inspect unfamiliar commands. Use synthetic inputs, local fixtures or a disposable environment only within scope. Do not access private data or a live system without authorization.
+3. Check the smallest affected unit, then the consumer boundary. For a shared contract include callers, older formats and error handling. Broaden checks according to risk, including normal project gates where safe.
+4. Verify actual outcomes, exit codes and test counts. Distinguish intentional failures from unexpected ones. Check what remains unchanged on failure. Zero selected tests and skipped suites leave evidence gaps.
+5. For each requirement report pass, failure, blocked or unverified, with the exact command or action, result and context. Distinguish source review, fixture execution, integration and live acceptance. Include the smallest next check for a gap.

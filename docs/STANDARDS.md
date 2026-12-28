@@ -1,0 +1,17 @@
+# Standards and client-specific guidance
+
+Consulted on 27 and 28 December 2026. Only the explicit Codex registration described in [installation](INSTALL.md#check-discovery) has local evidence for this distribution. Recheck each client before adoption. The references describe different layers of behavior.
+
+| Source | What applies here |
+|---|---|
+| [Agent Skills specification](https://agentskills.io/specification) | Each directory has SKILL.md with YAML frontmatter and Markdown instructions. The required name matches the directory, uses lowercase letters, numbers and single internal hyphens, and has 1–64 characters. A nonempty description has 1–1,024 characters and explains the task and when to use it. |
+| [Agent Skills optional fields and resources](https://agentskills.io/specification) | License, compatibility, metadata and experimental allowed-tools are optional. Compatibility, if included, is limited to 500 characters. Metadata maps strings to strings. Use short instructions and relative resource links. Keeping SKILL.md below 500 lines is context guidance. |
+| [Reference package](https://github.com/agentskills/agentskills/tree/83021e2be457a9b6679148719c1f6074f0ad975e/skills-ref) | Run the reviewed official validator separately. The toolkit adds local portability, bounded parsing, registry, hash and link checks. These are additional project constraints. |
+| [Codex skills](https://learn.chatgpt.com/docs/build-skills) and [AGENTS hierarchy](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | Check project .agents/skills paths, root and nested instruction precedence, global scope, override files, skill-description settings and explicit selection in the exact client. Starting with Codex CLI 0.176.0 the default initial list omits descriptions. Record the effective setting before comparing routing results. |
+| [Codex app server](https://learn.chatgpt.com/docs/app-server) and [security](https://learn.chatgpt.com/docs/security) | Verify ephemeral thread policy, effective tools, permissions, provider events and trace availability separately from catalog visibility. |
+| [Claude Code skills](https://code.claude.com/docs/en/skills) and [instruction handling](https://code.claude.com/docs/en/memory) | Evaluate .claude/skills, slash invocation and native CLAUDE.md behavior separately. Do not transfer Codex hierarchy assumptions. |
+| [GitHub Copilot project skills](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) | GitHub documents .github/skills, .claude/skills and .agents/skills. Verify the selected surface, description-based routing and actual permissions. |
+
+The distributed skills use name, description and string-valued metadata. No host-specific command preapproval is requested. Project-specific release thresholds, pinned libraries, host controls, compatibility observations and approvals are separate from format validity. See [host testing](HOST-VALIDATION.md) and [release gates](../governance/RELEASE-GATES.md).
+
+The [OpenAI evaluation guidance](https://developers.openai.com/api/docs/guides/evaluation-best-practices) and [Anthropic context engineering article](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) inform the workflow for task-specific checks, human calibration, selective retrieval and recovery. The adopted thresholds, isolation protocol and approval process belong to this project.

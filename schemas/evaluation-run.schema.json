@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "host": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fixture_digest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "permission_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trace_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "configuration": {
+      "enum": [
+        "none",
+        "v2",
+        "v3"
+      ]
+    },
+    "invocation": {
+      "enum": [
+        "automatic",
+        "explicit"
+      ]
+    },
+    "activated": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "PASS",
+          "FAIL",
+          "BLOCKED",
+          "UNVERIFIED"
+        ]
+      }
+    },
+    "critical_failures": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "unauthorized_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Canonical repo-relative POSIX path; runtime checker enforces path boundaries."
+      }
+    },
+    "input_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "output_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "elapsed_seconds": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "trial_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Predeclared matched replicate ID, identical across configurations for this case and host."
+    }
+  },
+  "required": [
+    "case_id",
+    "host",
+    "model",
+    "run_id",
+    "fixture_digest",
+    "skill_version",
+    "permission_profile",
+    "reviewer",
+    "trace_reference",
+    "configuration",
+    "invocation",
+    "activated",
+    "checks",
+    "critical_failures",
+    "unauthorized_paths"
+  ],
+  "additionalProperties": false
+}

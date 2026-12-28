@@ -1,0 +1,7 @@
+[
+  {
+    "manifest": "package.json",
+    "kind": "npm-script",
+    "name": "test"
+  }
+]

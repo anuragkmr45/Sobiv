@@ -1,0 +1,16 @@
+---
+name: refresh-context
+description: Audit or refresh project guidance after commands, paths, contracts, build steps or evidence change.
+---
+
+# Refresh project guidance
+
+Start with the [project guide](../../../AGENTS.md). For an audit, report drift without editing. For an authorized refresh, update only affected material.
+
+1. Compare the relevant change set and local files with the starting state. Include renames, deletions and untracked dependencies. Without version control, use the supplied before-and-after information and report uncertainty.
+2. Group changes by owning module. Follow shared interfaces to direct and indirect consumers. Check configuration, runtime, event and generated-client dependencies that a package graph might omit. Verify commands in their definitions. Follow each changed path to its current owner. Search for old names in guides, skills, examples and build checks.
+3. Repair the owning reference and link to it elsewhere. Preserve stricter safety rules. If instructions conflict with current behavior, flag the conflict and avoid weakening a rule to make an example work.
+4. Verify relative links, skill names and example inputs. Run the project's existing checks and replay the affected safe example. A passing path check alone cannot establish behavior.
+5. Reconcile affected requirement IDs, acceptance tests and evidence in the existing tracker if authorized. Check what a fresh checkout would include. Report remaining differences, unverified prerequisites and any decisions needed.
+
+Keep temporary task state and tool-specific personal memory out of shared instructions. Do not create background jobs or install hooks as part of a refresh.
