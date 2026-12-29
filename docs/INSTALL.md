@@ -153,6 +153,58 @@ python -I -m pip check
 
 Use the matching lock for 3.12. Never run a missing setup step without authority. Keep the [official validator](HOST-VALIDATION.md) isolated. No Python packages are needed by the standalone skills or staging tool.
 
+## Skills CLI
+
+**Optional local route.** The supported conflict check is [Sobiv's local installer](#install-one-skill-or-all-seven). The separate Vercel Skills CLI can overwrite a same-name folder even when it contains untracked work. Do not use it over a populated catalog. Avoid `--all`, which also selects other agents.
+
+We checked Skills CLI 1.12.2 using Node.js 24.12.0 and npm 11.6.2 on macOS. Use a reviewed, cached CLI, a trusted local source with exactly seven entries and an isolated, empty project and profile. A normal `npx` invocation can fetch and execute packages. These examples require a prefilled cache and opt out of telemetry. Respect existing security and configuration policies. Do not bypass audit failures.
+
+Start at the clean kit root. Inspect the output of the first command before installing. Expect exactly the seven [default names](../README.md#choose-a-skill).
+
+```sh
+SOBIV=$(pwd -P)
+export DISABLE_TELEMETRY=1 DO_NOT_TRACK=1
+npx --offline --yes skills@1.12.2 add "$SOBIV" --list -a codex
+```
+
+Use a **new** disposable project as above. The following guard deliberately refuses an existing lock, catalog or link. The two `yes` flags apply separately to npm and the CLI. Only use noninteractive add after reviewing the source, defaults and target. Select just one skill by substituting `explore-codebase` for `'*'` and use the matching installer check.
+
+```sh
+(
+  set -eu
+  cd "${PROJECT:?Set PROJECT first}"
+  test ! -e skills-lock.json
+  test ! -L skills-lock.json
+  mkdir -m 700 .agents
+  npx --offline --yes skills@1.12.2 add "$SOBIV" -a codex --copy --no-gitignore --skill '*' -y
+  npx --offline --yes skills@1.12.2 list -p -a codex --json
+  python3 -ISB "$SOBIV/tools/install.py" "$PROJECT" --all --check
+)
+```
+
+Check project scope, source, paths, all eleven files and lock status. Local locks may include a personal absolute path. Keep them private. Global `-g` was exercised only with one skill in a disposable home. It writes outside the project and can affect other repositories. Leave it off. A local-source `update -p` returned an empty result and made no change.
+
+**Removal and updates.** Stop clients. Back up the lock and managed folders outside discovery. Compare with the original kit and check that every selected entry is still tracked, unchanged and yours to remove. For a seven-skill test in the same disposable project, run the following after those checks.
+
+```sh
+(
+  set -eu
+  cd "${PROJECT:?Set PROJECT first}"
+  python3 -ISB "${SOBIV:?Set SOBIV first}/tools/install.py" "$PROJECT" --all --check
+  npx --offline --yes skills@1.12.2 remove bootstrap-project-context explore-codebase trace-flow plan-change review-change verify-change refresh-context -a codex -y --json
+)
+```
+
+For a single-skill install, select only that skill for both operations. Inspect the result. Unrelated entries and parents should remain. Stage an upgrade in a separate project and compare the new source and lock. For rollback restore only verified owned entries into empty destinations, using the original source. Never replace a shared lock over unrelated changes. Keep ambiguous states disabled.
+
+### After an authorized GitHub push
+
+The planned source shorthand is `npx skills add anuragkmr45/Sobiv`. Codex selection adds `-a codex`. **Remote acceptance is pending.** First confirm the owner, public visibility, reviewed commit and absence of unexpected workflows. From an empty sandbox with approved network access, list the source with `npx skills@1.12.2 add "anuragkmr45/Sobiv@${SOBIV_COMMIT:?Set the reviewed full commit SHA}" -a codex --list`. A CLI version pin alone does not pin the source.
+
+Compare names, descriptions and registry to that commit. Test the shorthand and Codex-specific path on separate empty destinations, choosing project scope and copies. Stop on unexpected selections, extra roots or permissions. Verify installed digests with the same commit's checked installer. Confirm explicit host discovery separately. Verify a real named update only when a second approved version exists.
+
+Check skills.sh for the owner, repository and seven skills after publication. Indexing can lag and may depend on permitted installation telemetry. Preserve opt-outs. Never generate installs to influence ranking. Add listing links only after verification. No listing, marketplace configuration or usage count is required for local use.
+
 ## Troubleshooting
 
 | Symptom | Next check |

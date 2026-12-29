@@ -8,6 +8,12 @@ A passing command, a matching function name and a plausible explanation each lea
 
 ## Quick start
 
+**Install all seven in one command.** In a verified Sobiv checkout or full kit, set `PROJECT` to the physical absolute path of an existing, authorized scratch project outside the kit. The installer refuses occupied names. No Node.js, account or network is needed.
+
+`python3 -ISB tools/install.py "${PROJECT:?Set PROJECT first}" --all`
+
+### Try one skill on the cart example
+
 From a verified checkout or complete archive, create a disposable copy of the shopping-cart example. These macOS commands use Python 3.12 or 3.14 and leave your global agent configuration alone.
 
 ```sh
@@ -42,7 +48,7 @@ Each folder contains instructions and, where needed, a small linked resource. Th
 
 ## Installation and compatibility
 
-For all seven skills, use a **different, clean** project with no conflicting names. In the same shell, from the verified kit root, run
+For a clean seven-skill trial, run the following from the kit root.
 
 ```sh
 PROJECT=$(mktemp -d "${TMPDIR:?}/sobiv.XXXXXXXX") && PROJECT=$(cd "$PROJECT" && pwd -P) || exit 1
@@ -50,7 +56,7 @@ python3 -ISB tools/install.py "$PROJECT" --all
 python3 -ISB tools/install.py "$PROJECT" --all --check
 ```
 
-The installer refuses to merge existing folders. [Installation, discovery, upgrades and removal](docs/INSTALL.md) also covers the portable archive and manual installation.
+See [installation, upgrades and removal](docs/INSTALL.md) for portable copies and explicit Codex registration. The [Skills CLI](docs/INSTALL.md#skills-cli) worked from a local source but can overwrite existing skills. GitHub installation and skills.sh listing await publication and verification.
 
 | Capability | Evidence for this candidate |
 | --- | --- |
@@ -60,6 +66,10 @@ The installer refuses to merge existing folders. [Installation, discovery, upgra
 | Automatic activation, debugging, code quality and reuse | Unverified in RC9 agent tasks. Other clients and operating systems remain unqualified. |
 | Token efficiency | No RC9 measurement against native Codex or V2. No savings claim. |
 | `implement-change` | Experimental preview kept outside this repository and the installed catalog. |
+
+## Status and limitations
+
+Use Sobiv for isolated development. The [release gates](governance/RELEASE-GATES.md) and [roadmap](ROADMAP.md) cover the evidence needed for broader use.
 
 ## Security and permissions
 

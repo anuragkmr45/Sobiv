@@ -14,6 +14,11 @@
 - **P2 after qualification** — expand client and platform coverage only where requested. Recheck dependency pins and installation behavior when a supported version changes.
 - **P3 research** — revisit the separate implementation preview or optional retrieval experiments only if a specific gap and an authorized comparison justify them.
 
+## Current source preparation notes
+
+- Prepare pinned macOS CI for skill validation, deterministic tests, installation and reproducible packages. Hosted execution awaits publication.
+- Document the optional local Skills CLI path, conflict risk and post-publication checks. Keep the checked installer as the default.
+
 ## 3.0.0-rc9 — 2026-12-28
 
 - Keep seven independently installable workflows. Narrow discovery, strengthen diagnosis, distinguish proposals from repairs and require final-state evidence. Keep application editing separately authorized.

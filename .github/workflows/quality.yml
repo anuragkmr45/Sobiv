@@ -1,0 +1,113 @@
+name: Deterministic quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: '3.12.12'
+            lock: runtime312
+          - python: '3.14.2'
+            lock: runtime314
+    defaults:
+      run:
+        shell: bash
+        working-directory: sobiv
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: sobiv
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '${{ matrix.python }}'
+          architecture: arm64
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.12.0'
+          package-manager-cache: false
+      - name: Prepare pinned optional utilities
+        run: |
+          scratch=$(mktemp -d "$RUNNER_TEMP/sobiv.XXXXXXXX")
+          scratch=$(cd "$scratch" && pwd -P)
+          echo "TMPDIR=$scratch" >> "$GITHUB_ENV"
+          python -I -m venv "$scratch/runtime"
+          "$scratch/runtime/bin/python" -Im pip install --only-binary=:all: --no-deps --require-hashes -r governance/locks/${{ matrix.lock }}.txt
+          "$scratch/runtime/bin/python" -Im pip check
+          echo "$scratch/runtime/bin" >> "$GITHUB_PATH"
+      - name: Check inventory, source syntax and high-risk file content
+        run: |
+          git ls-files | diff -u governance/source-files.txt -
+          python -IB - <<'PY'
+          from pathlib import Path
+          import re
+          sensitive = re.compile(
+              r'-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY|(?:gh[pousr]_|github_pat_|sk-proj-|AKIA|ASIA|xox[baprs]-)[\w-]{16,}'
+              r'|https?://[^\s/]+:[^\s/]+@|/(?:Users|home)/[^/]+/|Authorization:\s*(?:Basic|Bearer)\s+[\w.+/=-]{8,}'
+              r'|(?:api_?key|access_?token|client_?secret)\s*[:=]\s*["\x27]?[\w./+=-]{12,}', re.I)
+          for name in Path("governance/source-files.txt").read_text().splitlines():
+              path = Path(name)
+              if path.is_symlink() or not path.is_file():
+                  raise SystemExit(f"Check file type in {name}")
+              text = path.read_text(encoding="utf-8")
+              if sensitive.search(text) or "\0" in text:
+                  raise SystemExit(f"Check possible sensitive or binary content in {name}")
+              if path.suffix == ".py":
+                  compile(text, name, "exec")
+          PY
+      - name: Fetch the pinned Agent Skills validator
+        if: matrix.lock == 'runtime314'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: agentskills/agentskills
+          ref: 83021e2be457a9b6679148719c1f6074f0ad975e
+          sparse-checkout: skills-ref
+          persist-credentials: false
+          path: reference
+      - name: Validate all seven with skills-ref
+        if: matrix.lock == 'runtime314'
+        run: |
+          python -I -m venv "$TMPDIR/validator"
+          ref="$TMPDIR/validator/bin/python"
+          "$ref" -Im pip install --only-binary=:all: --no-deps --require-hashes -r governance/locks/validator.txt
+          "$ref" -Im pip check
+          set -- "$PWD"/skills/*
+          test "$#" -eq 7
+          cd ../reference/skills-ref/src
+          for folder do
+            "$ref" -B -m skills_ref.cli validate "$folder"
+          done
+      - name: Check registry, links, tests and installation lifecycle
+        run: |
+          python -B tools/release_preflight.py
+          python -B tools/agentkit.py validate-guidance . --filesystem --all-markdown
+          python -IB -m unittest discover -s tests
+          (cd examples/demo && python -B -m unittest -v)
+          (cd examples/workspace && node --test tests/orders.test.mjs)
+      - name: Reproduce and exercise the archives
+        run: |
+          python -ISB tools/package.py "$TMPDIR/first"
+          python -ISB tools/package.py "$TMPDIR/second"
+          diff -r "$TMPDIR/first" "$TMPDIR/second"
+          cd "$TMPDIR/first"
+          shasum -a 256 -c SHA256SUMS
+          for archive in *.zip; do
+            unzip -q "$archive"
+            (cd "$(basename "$archive" .zip)" && shasum -a 256 -c SHA256SUMS)
+          done
+          kit="Sobiv-v$(cat "$GITHUB_WORKSPACE/sobiv/VERSION")"
+          diff -r "$kit/skills" "$kit-skills-only/skills"
+          mkdir "$TMPDIR/project"
+          python -ISB "$kit/tools/install.py" "$TMPDIR/project" --all
+          python -ISB "$kit/tools/install.py" "$TMPDIR/project" --all --check
+          git -C "$GITHUB_WORKSPACE/sobiv" diff --exit-code

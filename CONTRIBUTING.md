@@ -19,7 +19,9 @@ Inspect applicable repository rules and existing behavior first. Prefer a regres
 Use an isolated, non-administrative macOS workspace with local Git, no credentials, network disabled and a private physical temporary directory. Start with the [pinned optional runtime](docs/INSTALL.md#optional-helpers). Some tests create local Git histories, symlinks and synthetic files in disposable directories. Run from a clean kit root. Use the matching interpreter in place of `python`.
 
 ```sh
-python -IB -m unittest discover -s tests -v
+TEST_TMP=$(mktemp -d "${TMPDIR:?}/sobiv-tests.XXXXXXXX") || exit 1
+TEST_TMP=$(cd "$TEST_TMP" && pwd -P) || exit 1
+TMPDIR="$TEST_TMP" python -IB -m unittest discover -s tests -v
 python -B tools/release_preflight.py
 python -B tools/agentkit.py validate-guidance . --filesystem --all-markdown
 (cd examples/demo && python -B -m unittest -v)
@@ -41,6 +43,12 @@ diff -r "$OUT/first" "$OUT/second"
 ```
 
 The packager fixes entry order, timestamps and file modes, stores files without compression and checks the bytes it reads back. It refuses unlisted files and occupied output paths. Verify both extractions, internal manifests, portable parity and clean installation separately. Archive hashes establish identity only. Public distribution requires its own authorization.
+
+## Continuous checks
+
+[Deterministic quality](.github/workflows/quality.yml) targets Apple Silicon macOS runners on pushes to main and pull requests. It checks pinned dependencies, source inventory, Python syntax, sensitive patterns, the official validator, references, both Python suites, the Node example, installation recovery and archive reproducibility. Validator dependencies have a [separate lock](governance/locks/validator.txt). Keep the validator source pin aligned with [host validation](docs/HOST-VALIDATION.md).
+
+The workflow uses read-only repository permissions and no persisted checkout credentials. It fetches pinned tooling and dependencies on hosted runners. No step requests model evaluations, uploads artifacts or deploys. A pattern scan can miss sensitive data. Review every outgoing file and commit before distribution.
 
 ## Review and maintenance
 

@@ -1,10 +1,12 @@
 .gitattributes
 .github/ISSUE_TEMPLATE/bug_report.md
 .github/pull_request_template.md
+.github/workflows/quality.yml
 .gitignore
 CHANGELOG.md
 CONTRIBUTING.md
 README.md
+ROADMAP.md
 SECURITY.md
 VERSION
 docs/CONTEXT.md
@@ -55,6 +57,7 @@ examples/workspace/tests/orders.test.mjs
 governance/RELEASE-GATES.md
 governance/locks/runtime312.txt
 governance/locks/runtime314.txt
+governance/locks/validator.txt
 governance/registry.json
 governance/source-files.txt
 requirements.txt
