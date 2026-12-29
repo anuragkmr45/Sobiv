@@ -6,12 +6,12 @@ Use an authorized, disposable project on a trusted workstation. Stop the client 
 
 - **To read a skill**, a Markdown viewer and the complete folder. There is no runtime dependency.
 - **For the installer**, a verified complete kit or source checkout and CPython. Local checks cover 3.12.12 and 3.14.2 on macOS 26.5.2, Apple Silicon. The `-ISB` flags isolate the interpreter, skip site packages and suppress bytecode. Use `python3` from the reviewed installation.
-- **For explicit discovery**, the local result covers Codex CLI 0.178.0 with process-level registration. Other clients, versions, platforms and default automatic selection remain unqualified.
+- **For explicit discovery**, Codex CLI 0.178.0 and 0.180.0 each listed the expected one and seven skills with process-level registration. The 0.180.0 check covered only the catalog in an isolated, unauthenticated process. Agent behavior, other platforms and default automatic selection remain unqualified.
 - **For the optional cart test**, Node.js 24.12.0 was tested. The sample declares Node.js 20 or later. Git 2.50.1 was used for source checks.
 
 ## Obtain and verify the kit
 
-The intended upstream is [anuragkmr45/Sobiv](https://github.com/anuragkmr45/Sobiv). Availability and redistribution depend on owner approval. Use an approved local copy until the reviewed commit is available there. These instructions assume a clean, stationary, user-owned copy. Do not install dependencies or run code from the project being inspected.
+The upstream repository is [anuragkmr45/Sobiv](https://github.com/anuragkmr45/Sobiv). Use a trusted local copy if the reviewed commit is unavailable. These instructions assume a clean, stationary, user-owned copy. Do not install dependencies or run code from the project being inspected.
 
 **Source checkout.** From the repository root check `git rev-parse HEAD` against the full commit ID supplied through a trusted channel. Check `git status --short --untracked-files=all` and `git ls-files --others --ignored --exclude-standard`. Investigate any unexpected files, links, submodules, filters or modifications before using the tools.
 
@@ -28,7 +28,7 @@ Match the first result exactly. Inspect names, sizes and types before extraction
 shasum -a 256 -c SHA256SUMS
 ```
 
-Check exact membership as well. The full kit lists its files in [the source allowlist](../governance/source-files.txt). The portable kit has seven skill folders with eleven files total, plus `SHA256SUMS` at the archive root. The full kit includes the [registry](../governance/registry.json). An embedded manifest checks consistency. It cannot establish publisher identity.
+Check exact membership as well. The full kit lists its files in [the source allowlist](../governance/source-files.txt). The portable kit has seven skill folders containing eleven files. Both kits include [LICENSE](../LICENSE) and `SHA256SUMS` at the archive root. Keep the notice with your copy and include it when redistributing individual skills. The full kit includes the [registry](../governance/registry.json). An embedded manifest checks consistency. It cannot establish publisher identity.
 
 ## Install one skill or all seven
 

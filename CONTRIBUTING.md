@@ -1,6 +1,6 @@
 # Contributing to Sobiv
 
-Start with the smallest reproducible problem. Keep public examples synthetic. For sensitive reports, follow [SECURITY.md](SECURITY.md). Contribution and distribution terms are pending. Do not send material you lack authority to share.
+Start with the smallest reproducible problem. Keep public examples synthetic. For sensitive reports, follow [SECURITY.md](SECURITY.md). Contribute only material you can share under the [MIT License](LICENSE). Identify any upstream sources and preserve required attribution.
 
 ## Where changes belong
 
@@ -42,7 +42,18 @@ diff -r "$OUT/first" "$OUT/second"
 (cd "$OUT/first" && shasum -a 256 -c SHA256SUMS)
 ```
 
-The packager fixes entry order, timestamps and file modes, stores files without compression and checks the bytes it reads back. It refuses unlisted files and occupied output paths. Verify both extractions, internal manifests, portable parity and clean installation separately. Archive hashes establish identity only. Public distribution requires its own authorization.
+The packager fixes entry order, timestamps and file modes, stores files without compression and checks the bytes it reads back. It refuses unlisted files and occupied output paths. Verify both extractions, internal manifests, portable parity and clean installation separately. Archive hashes establish identity only. Both archives carry the same reviewed [license](LICENSE) at the root. Keep it with any redistributed skill. Changes to the notice require an authorized decision and a matching packaging digest.
+
+## Licensing and dependencies
+
+The MIT notice covers the Sobiv source, skills, documentation, examples, tests and included V2 fixtures. The toolkit ships no third-party wheels, clients or validator code. Optional dependencies retain their own licenses.
+
+| Scope | Components and terms |
+| --- | --- |
+| [Toolkit](requirements.txt) | PyYAML, markdown-it-py, mdurl, jsonschema, attrs, jsonschema-specifications, referencing and rpds-py use MIT terms. typing-extensions uses PSF-2.0. |
+| [Reference validation](docs/HOST-VALIDATION.md) | skills-ref uses Apache-2.0. The [validator lock](governance/locks/validator.txt) covers Click (BSD-3-Clause), StrictYAML and six (MIT) and python-dateutil (BSD and Apache terms). |
+
+Keep upstream notices intact if you separately redistribute dependencies. Review the exact versions and their shipped terms before bundling anything.
 
 ## Continuous checks
 

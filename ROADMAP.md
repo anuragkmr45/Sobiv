@@ -7,10 +7,10 @@ This roadmap separates what exists from what has been demonstrated. It does not 
 | Status | Item |
 | --- | --- |
 | AVAILABLE | Seven standalone skills for onboarding, exploration, tracing, planning, review, verification and context refresh. |
-| AVAILABLE | Project-local checked installer, optional deterministic utilities, complete and skills-only archives. |
+| AVAILABLE | Project-local checked installer, optional deterministic utilities and both archives with the [MIT License](LICENSE). |
 | DETERMINISTICALLY TESTED | Skill format, registry, package integrity, isolated install, upgrade and rollback checks in the documented macOS/Python configuration. |
 | UNVERIFIED | Automatic activation, actual agent coding and reuse outcomes, and RC9 D82 token performance against native and V2. |
-| BLOCKED | Mandatory independent reviews, rights/distribution decision, provider incident follow-up, complete required evidence and authorized pilot. |
+| BLOCKED | Mandatory independent reviews, accountable release ownership, provider incident follow-up, complete required evidence and authorized pilot. |
 | PLANNED | Check GitHub source installation and skills.sh indexing after authorized publication. Use the one-command local installer today. |
 
 All existing mandatory technical, quality, security and governance requirements remain part of v3.0.0. Roadmap placement does not defer them.

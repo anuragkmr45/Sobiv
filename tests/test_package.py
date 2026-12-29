@@ -17,7 +17,7 @@ class Packaging(unittest.TestCase):
         self.kit = self.temp / 'source'
         shutil.copytree(ROOT / 'skills', self.kit / 'skills')
         (self.kit / 'governance').mkdir()
-        for name in ('VERSION', 'governance/registry.json'):
+        for name in ('LICENSE', 'VERSION', 'governance/registry.json'):
             shutil.copyfile(ROOT / name, self.kit / name)
         self.list = self.kit / package.ALLOWLIST
         self.list.touch()
@@ -33,15 +33,26 @@ class Packaging(unittest.TestCase):
         for a, b in zip((full, thin), second, strict=True):
             self.assertEqual(a.read_bytes(), b.read_bytes())
         with zipfile.ZipFile(full) as complete, zipfile.ZipFile(thin) as portable:
-            self.assertEqual(len(portable.namelist()), 12)
+            self.assertEqual(len(portable.namelist()), 13)
+            self.assertEqual(portable.read(thin.stem + '/LICENSE'), (ROOT / 'LICENSE').read_bytes())
             for name in portable.namelist():
                 rel = name.split('/', 1)[1]
                 if rel != 'SHA256SUMS':
-                    self.assertTrue(rel.startswith('skills/'))
+                    self.assertTrue(rel == 'LICENSE' or rel.startswith('skills/'))
                     self.assertEqual(complete.read(full.stem + '/' + rel), portable.read(name))
             self.assertEqual(sum(p.endswith('/SKILL.md') for p in complete.namelist()), 7)
         with self.assertRaises(FileExistsError):
             package.build(self.kit, self.temp / 'one')
+
+    def test_reviewed_notice_required_even_if_allowlist_changes(self):
+        notice = self.kit / 'LICENSE'
+        notice.write_text('unexpected replacement')
+        with self.assertRaisesRegex(ValueError, 'LICENSE'):
+            package.inspect(self.kit)
+        notice.unlink()
+        self.allow()
+        with self.assertRaisesRegex(ValueError, 'LICENSE'):
+            package.inspect(self.kit)
 
     def test_unlisted_hidden_and_missing_files(self):
         extra = self.kit / '.local'

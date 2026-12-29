@@ -15,6 +15,7 @@ from install import catalog, checked_files
 from release_preflight import ROOT
 
 ALLOWLIST = 'governance/source-files.txt'
+LICENSE_SHA256 = '084ef968aadb08f08b80c7b9fc2248150033ec90a13edc6ce4e088f407aecf4a'
 
 
 def sums(members):
@@ -52,8 +53,10 @@ def inspect(root):
     files = {p: kit.read_bytes(root, p) for p in allowed}
     if 'SHA256SUMS' in found and kit.read_bytes(root, 'SHA256SUMS') != sums(files):
         raise ValueError('source differs from supplied manifest')
+    if hashlib.sha256(files.get('LICENSE', b'')).hexdigest() != LICENSE_SHA256:
+        raise ValueError('missing or changed LICENSE')
     index = catalog(root)
-    portable = {}
+    portable = {'LICENSE': files['LICENSE']}
     for skill, hashes in index.items():
         for rel, data in checked_files(root / 'skills', skill, hashes).items():
             portable[f'skills/{skill}/{rel}'] = data

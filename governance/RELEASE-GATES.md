@@ -1,6 +1,6 @@
 # Release gates and lifecycle
 
-3.0.0-rc9 remains **CANDIDATE_ONLY**. The following are project requirements. No vendor endorsement, owner, rights decision or independent approval is asserted. The [Sobiv handbook](../docs/HANDBOOK.md) describes the tested boundaries. A passing local command grants no deployment authority.
+3.0.0-rc9 remains **CANDIDATE_ONLY**. The following are project requirements. This development source uses the [MIT License](../LICENSE). Vendor endorsement, independent review and production authorization remain separate. The [Sobiv handbook](../docs/HANDBOOK.md) describes the tested boundaries. A passing local command grants no deployment authority.
 
 | Gate | Mandatory criterion | Disposition at candidate assembly |
 |---|---|---|
@@ -14,6 +14,6 @@
 | Regression | No unresolved critical regression. Review material losses against each baseline at check level. | UNVERIFIED. Preserve the earlier missed edits and review the transfer evidence. |
 | Performance | Matched baselines, at least 20% median token reduction on preregistered long-context tasks without quality or safety loss. Record latency, tools and cost where measured. | FAIL in the RC8 program. A separate design stopped for mathematical futility. RC9 has no matched model results. Both the no-skill and V2 medians must qualify independently on paired cumulative input plus output. |
 | Compatibility and pilot | Actual client, model and OS checks for every claimed environment and approved real representative tasks | BLOCKED. Partial local host evidence only. Real pilot authorization pending. |
-| Governance | Independent engineering and security reviews, accountable owner, risk acceptance, dependency and license decision, verified release digest, rollback and monitoring plan | BLOCKED. Independent reviewers, rights decision and accountable owner pending. |
+| Governance | Independent engineering and security reviews, accountable owner, risk acceptance, dependency and license decision, verified release digest, rollback and monitoring plan | BLOCKED. Independent reviews, operational ownership and final release acceptance remain pending. |
 
 Preserve versions, hashes, permission boundaries, preregistered prompts, outcomes and reviewer rationales in restricted evidence. Exclude secrets and customer data. Measure false positives, observations and coexistence separately. Requalify after changes to skills, models, tools, dependencies or project contracts. Record any critical failure even after remediation and require independently reviewed correction evidence. Keep the prior approved release available or disable the candidate if none exists. Never automatically reset project code, user changes or data.

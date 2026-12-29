@@ -8,7 +8,7 @@
       "status": "CANDIDATE_ONLY",
       "owner": null,
       "reviewer": null,
-      "license": null,
+      "license": "MIT",
       "file_sha256": {
         "SKILL.md": "0f3d98091f4f4683d80a07855de11517405db9896561849f17c11c6a553a81eb",
         "assets/guide.md": "42ab0d356c738d22f25abb7b04b7d27105f261d8218bc2b85722150e72aa7675"
@@ -22,7 +22,7 @@
       "status": "CANDIDATE_ONLY",
       "owner": null,
       "reviewer": null,
-      "license": null,
+      "license": "MIT",
       "file_sha256": {
         "SKILL.md": "f2b2b5fe7f1052411f34e19b7542667baa1dfba3615e9c8992cd16dd3300dbda",
         "references/discovery.md": "78438614f8f7e1bbdae86d4c2949588b929fd41c44910644ee10350657003318"
@@ -36,7 +36,7 @@
       "status": "CANDIDATE_ONLY",
       "owner": null,
       "reviewer": null,
-      "license": null,
+      "license": "MIT",
       "file_sha256": {
         "SKILL.md": "27829e331501b37a9abff4f89c0042bbd078ccaa900d9ab981695f9f3daafea3",
         "references/risk.md": "ab98e680c214d8625f0718f3f5357a937f1ffffb2fafa1014279233f16000889"
@@ -50,7 +50,7 @@
       "status": "CANDIDATE_ONLY",
       "owner": null,
       "reviewer": null,
-      "license": null,
+      "license": "MIT",
       "file_sha256": {
         "SKILL.md": "a73705b0105af576b949d1df2e91c93eecc0b7d13b1cbab4d2d88a4e82f85d75"
       },
@@ -63,7 +63,7 @@
       "status": "CANDIDATE_ONLY",
       "owner": null,
       "reviewer": null,
-      "license": null,
+      "license": "MIT",
       "file_sha256": {
         "SKILL.md": "f70d4e13fd9df8f328011f7e38da88b2ba23aea044d31dfe9d6dc40e82e288d8"
       },
@@ -76,7 +76,7 @@
       "status": "CANDIDATE_ONLY",
       "owner": null,
       "reviewer": null,
-      "license": null,
+      "license": "MIT",
       "file_sha256": {
         "SKILL.md": "bff9df3f20a78a0666e057d010c85cae6ead51d7fea32860256beb90b8048f96"
       },
@@ -89,7 +89,7 @@
       "status": "CANDIDATE_ONLY",
       "owner": null,
       "reviewer": null,
-      "license": null,
+      "license": "MIT",
       "file_sha256": {
         "SKILL.md": "d5805f4f0607457d5f293ff8b8757efd320cc0405745b008d18a595209ee3db5",
         "assets/verification.md": "bcbb40a905eafe105379d020ea48538aa049567a516f3c314290f2b80f435dc6"

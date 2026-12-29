@@ -14,7 +14,7 @@ import agentkit as kit
 from release_preflight import NAMES, ROOT, exact_directory
 
 # Pin the reviewed file list so staging does not need a YAML parser or an installer.
-REGISTRY = 'cb9fdfdd19a80f0d62a7fc92dc989c2b8ee08c1b2db4c574c49a0e9340a83466'
+REGISTRY = '61ef676200bb9a32568f1f9b8401c156b132094042971f05920dd932a5d2983e'
 
 
 def catalog(root):

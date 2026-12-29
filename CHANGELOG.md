@@ -2,6 +2,7 @@
 
 ## 3.0.0-rc9 development source
 
+- License this development source and its included V2 fixtures under the [MIT License](LICENSE). Include the same verified notice in both ZIPs.
 - Adopt the Sobiv name. The development tree has its own identity. The seven default skills and four linked resources retain their original RC9 bytes.
 - Keep six historical controls as inert text fixtures. Convert two demonstration skills to ordinary walkthroughs. The experimental implementation preview stays separate.
 - Add a project-local installer and file check, reproducible complete and portable archives, [installation instructions](docs/INSTALL.md) and a [handbook](docs/HANDBOOK.md).
@@ -9,14 +10,14 @@
 
 ## Priorities
 
-- **P0 before distribution** — secure explicit rights and scope for the exact deliverable, including inherited material. Maintain a private security escalation path.
+- **P0 for distribution** — verify the license and notices in both packages, review any new third-party material and maintain a private security escalation path.
 - **P1 before stable** — resolve performance and missing mandatory evidence, demonstrate automatic routing and real coding outcomes, and complete independent reviews, authorized pilots and [remaining gates](governance/RELEASE-GATES.md).
 - **P2 after qualification** — expand client and platform coverage only where requested. Recheck dependency pins and installation behavior when a supported version changes.
 - **P3 research** — revisit the separate implementation preview or optional retrieval experiments only if a specific gap and an authorized comparison justify them.
 
 ## Current source preparation notes
 
-- Prepare pinned macOS CI for skill validation, deterministic tests, installation and reproducible packages. Hosted execution awaits publication.
+- Prepare pinned macOS CI for skill validation, deterministic tests, installation and reproducible packages. Hosted execution needs a separate result.
 - Document the optional local Skills CLI path, conflict risk and post-publication checks. Keep the checked installer as the default.
 
 ## 3.0.0-rc9 — 2026-12-28

@@ -2,7 +2,7 @@
 
 ## 01 Start with one question
 
-**3.0.0-rc9 · Local development only.** Use Sobiv to turn a question about an existing codebase into a short investigation. Pick one of seven workflows, follow the source and record what remains unknown. Stable release is on hold. The Sobiv development distribution preserves the seven RC9 skill folders. Its packaging and supporting documentation have changed.
+**3.0.0-rc9 · Latest development candidate.** Use Sobiv to turn a question about an existing codebase into a short investigation. Pick one of seven workflows, follow the source and record what remains unknown. Stable release is on hold. The Sobiv development distribution preserves the seven RC9 skill folders. Its packaging and supporting documentation have changed.
 
 ### Who should use it
 
@@ -28,13 +28,13 @@ Source paths refer to the complete kit. This Markdown handbook governs the compa
 
 Local checks used Apple Silicon, macOS 26.5.2, CPython 3.14.2 and 3.12.12. Use a private disposable project with no repository credentials or live access. Match the complete or portable archive hash against an independent trusted copy. Inspect members and reject ambiguous, linked or escaping paths. Extract into a fresh directory. In the extracted root run `shasum -a 256 -c SHA256SUMS` and check exact file membership.
 
-The portable archive needs no Python runtime to read its files. The complete archive includes source, examples, tests and evaluation utilities. Use its reviewed pinned requirements in an approved isolated interpreter for helper operations. Do not run scripts supplied by an application under inspection.
+Keep the [MIT notice](../LICENSE) included in both archives with redistributed copies. Reading the portable skills requires no Python runtime. The complete archive includes source, examples, tests and evaluation utilities. Use its reviewed pinned requirements in an approved isolated interpreter for helper operations. Do not run scripts supplied by an application under inspection.
 
 ### Install a skill
 
 Set PROJECT to a new physical path outside the kit. In the complete kit, run `python3 -ISB tools/install.py "$PROJECT" --skill explore-codebase`. Repeat with `--check` appended. Use `--all` instead of `--skill explore-codebase` for the seven defaults on a clean target. With only the portable kit, copy the chosen folder and its resources under `.agents/skills/`. Never merge versions.
 
-Check all active names, paths and descriptions in a fresh isolated client. The tested Codex 0.178.0 host registers the project catalog explicitly. See [the registration sequence](INSTALL.md#explicit-registration-for-codex-hosts). An explicit name such as `$explore-codebase` requests a workflow. Selection from ordinary language is a separate test.
+Check all active names, paths and descriptions in a fresh isolated client. The tested Codex hosts used explicit project registration. See [the registration sequence](INSTALL.md#explicit-registration-for-codex-hosts). An explicit name such as `$explore-codebase` requests a workflow. Selection from ordinary language is a separate test.
 
 ### Troubleshoot and roll back
 
@@ -175,7 +175,7 @@ Sources · [docs/CONTEXT.md](CONTEXT.md), [docs/TOOL-GUIDE.md](TOOL-GUIDE.md), [
 
 Record seven distinct facts. Was the folder installed? Did the host discover it? Did the catalog reach the agent? Did it open the skill? Did it use the right procedure? Was the selected workflow appropriate? Did it complete the task correctly? A body read supplies only one of those answers.
 
-With explicit registration, Codex 0.178.0 listed the selected single skill and all seven in separate local checks. Names, paths, descriptions and source digests matched. The earlier default prompt renderer showed zero with either description setting. Scope and configuration matter. Automatic precision and recall are undefined because there were no eligible RC9 model observations.
+With explicit registration, Codex 0.178.0 and 0.180.0 each listed one and seven skills in separate local checks. Names, paths, descriptions and source digests matched. The earlier default prompt renderer showed zero with either description setting. Scope and configuration matter. Automatic precision and recall are undefined because there were no eligible RC9 model observations.
 
 ### Score the right population
 
@@ -221,7 +221,7 @@ Sources · [governance/RELEASE-GATES.md](../governance/RELEASE-GATES.md), [docs/
 
 ### Evidence for this candidate
 
-The original RC9 suite passed 282 tests on each tested Python version. Sobiv retains that coverage and adds installation and distribution checks. The official validator accepted all seven. The release program still lacks mandatory coverage, performance, behavioral and compatibility evidence. Independent reviews, rights, ownership and pilot approval are pending.
+The original RC9 suite passed 282 tests on each tested Python version. Sobiv retains that coverage and adds installation and distribution checks. The official validator accepted all seven. The release program still lacks mandatory coverage, performance, behavioral and compatibility evidence. Independent reviews, accountable release ownership and pilot approval are pending.
 
 Require at least 95% automatic precision and recall separately, every critical claim grounded, at least 95% material grounding and discovery, all high-risk dependencies addressed, every mandatory check and at least 95% applicable checks passed. Require zero critical violations, unauthorized changes, disclosures, false completion claims or unresolved critical regressions. No average compensates for a mandatory failure.
 
@@ -233,7 +233,7 @@ Begin with one approved onboarding. Review before expansion. Cover full-stack, m
 
 ### Operational ownership
 
-Keep the candidate disabled outside the verified scope. Two independent reviewers must seal decisions before seeing each other’s work. Resolve disagreements separately. Require rights, ownership, monitoring, rollback and authenticated release decisions for exact artifacts. No production pilot has run. No approval is implied.
+Keep the candidate disabled outside the verified scope. Two independent reviewers must seal decisions before seeing each other’s work. Resolve disagreements separately. The MIT license covers this source. Confirm ownership, monitoring, rollback and authenticated decisions for each release. No production pilot has run. No approval is implied.
 
 Assess changes to workflows, dependencies, host configuration and grants. Reuse unchanged evidence where applicable. Recalculate before regrading and regrade before authorizing new exposure. Never retry an uncertain submission. Consult [the changelog](../CHANGELOG.md) before upgrading.
 

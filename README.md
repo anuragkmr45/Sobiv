@@ -2,7 +2,9 @@
 
 Seven skills for coding agents working in existing repositories. Follow a failure to its source, find the code that already owns a rule, and check a change against the requirements that matter.
 
-**3.0.0-rc9 · Isolated local development · Stable release on HOLD**
+**Latest development candidate · 3.0.0-rc9 · Stable release on HOLD**
+
+Use this candidate in isolated local projects.
 
 A passing command, a matching function name and a plausible explanation each leave questions open. Sobiv gives an agent a procedure for connecting claims to files, callers, tests and known gaps. Pick the workflow you need. There is no required sequence.
 
@@ -56,13 +58,13 @@ python3 -ISB tools/install.py "$PROJECT" --all
 python3 -ISB tools/install.py "$PROJECT" --all --check
 ```
 
-See [installation, upgrades and removal](docs/INSTALL.md) for portable copies and explicit Codex registration. The [Skills CLI](docs/INSTALL.md#skills-cli) worked from a local source but can overwrite existing skills. GitHub installation and skills.sh listing await publication and verification.
+See [installation, upgrades and removal](docs/INSTALL.md) for portable copies and explicit Codex registration. The [Skills CLI](docs/INSTALL.md#skills-cli) worked from a local source but can overwrite existing skills. GitHub installation and skills.sh indexing are unverified.
 
 | Capability | Evidence for this candidate |
 | --- | --- |
 | Seven standalone workflows | Implemented. Registry, linked resources and official format checks passed. |
 | Local staging and recovery | Tested on macOS 26.5.2, Apple Silicon, with CPython 3.12.12 and 3.14.2. |
-| Codex 0.178.0 catalog | Explicit registration verified for one and seven skills. Client presentation depends on configuration. |
+| Codex 0.178.0 and 0.180.0 | Both listed one and seven explicitly registered skills in isolated checks. Automatic selection remains unverified. |
 | Automatic activation, debugging, code quality and reuse | Unverified in RC9 agent tasks. Other clients and operating systems remain unqualified. |
 | Token efficiency | No RC9 measurement against native Codex or V2. No savings claim. |
 | `implement-change` | Experimental preview kept outside this repository and the installed catalog. |
@@ -83,4 +85,4 @@ Use a sanitized disposable checkout. Start read-only. Setup and refresh need exp
 
 ## License
 
-Licensing and distribution approval are pending. No license grant is included.
+Sobiv is available under the [MIT License](LICENSE). Keep the copyright and permission notice with copies or substantial portions, including redistributed skills.
