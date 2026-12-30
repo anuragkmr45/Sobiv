@@ -27,13 +27,26 @@ jobs:
           node-version: '24.12.0'
           package-manager-cache: false
 
+      # setup-python has no macOS build for this patch. Pin the ARM64 build used locally.
       - name: Set up Python 3.12.12
         id: py312
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.12.12'
-          architecture: arm64
-          update-environment: false
+        env:
+          ARCHIVE_URL: https://github.com/astral-sh/python-build-standalone/releases/download/20251209/cpython-3.12.12%2B20251209-aarch64-apple-darwin-install_only_stripped.tar.gz
+          ARCHIVE_SHA256: 7e162bf77f6c2ecd7602960162c1b867eb61ac348863546e66db632b5731a5ea
+        run: |
+          scratch=$(mktemp -d "$RUNNER_TEMP/sobiv-python.XXXXXXXX")
+          cd "$scratch"
+          curl -qfsSL --proto '=https' --proto-redir '=https' --max-time 120 -o python.tar.gz "$ARCHIVE_URL"
+          printf '%s  python.tar.gz\n' "$ARCHIVE_SHA256" | shasum -a 256 -c -
+          tar -xzf python.tar.gz
+          python="$PWD/python/bin/python3.12"
+          "$python" -ISB - <<'PY'
+          import platform, sys
+          print(sys.version, platform.machine())
+          if sys.version_info[:3] != (3, 12, 12) or platform.machine() != "arm64":
+              raise SystemExit("Expected Python 3.12.12 on ARM64")
+          PY
+          printf 'python-path=%s\n' "$python" >> "$GITHUB_OUTPUT"
       - name: Verify Python 3.12.12
         timeout-minutes: 12
         env:
