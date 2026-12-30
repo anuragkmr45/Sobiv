@@ -11,7 +11,7 @@ This roadmap separates what exists from what has been demonstrated. It does not 
 | DETERMINISTICALLY TESTED | Skill format, registry, package integrity, isolated install, upgrade and rollback checks in the documented macOS/Python configuration. |
 | UNVERIFIED | Automatic activation, actual agent coding and reuse outcomes, and RC9 D82 token performance against native and V2. |
 | BLOCKED | Mandatory independent reviews, accountable release ownership, provider incident follow-up, complete required evidence and authorized pilot. |
-| PLANNED | Check GitHub source installation and skills.sh indexing after authorized publication. Use the one-command local installer today. |
+| VERIFIED | [GitHub installation](docs/INSTALL.md#skills-cli) and all seven skills in both the skills.sh directory and search results on 30 December 2026. |
 
 All existing mandatory technical, quality, security and governance requirements remain part of v3.0.0. Roadmap placement does not defer them.
 

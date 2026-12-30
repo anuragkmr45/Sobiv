@@ -6,7 +6,7 @@ Use an authorized, disposable project on a trusted workstation. Stop the client 
 
 - **To read a skill**, a Markdown viewer and the complete folder. There is no runtime dependency.
 - **For the installer**, a verified complete kit or source checkout and CPython. Local checks cover 3.12.12 and 3.14.2 on macOS 26.5.2, Apple Silicon. The `-ISB` flags isolate the interpreter, skip site packages and suppress bytecode. Use `python3` from the reviewed installation.
-- **For explicit discovery**, Codex CLI 0.178.0 and 0.180.0 each listed the expected one and seven skills with process-level registration. The 0.180.0 check covered only the catalog in an isolated, unauthenticated process. Agent behavior, other platforms and default automatic selection remain unqualified.
+- **For explicit discovery**, Codex CLI 0.178.0 and 0.180.0 each listed the expected one and seven skills with process-level registration. After GitHub installation, isolated Codex 0.180.0 catalog checks also found all seven in a plain project and a trusted test checkout without extra registration. Agent behavior, other platforms and default automatic selection remain unqualified.
 - **For the optional cart test**, Node.js 24.12.0 was tested. The sample declares Node.js 20 or later. Git 2.50.1 was used for source checks.
 
 ## Obtain and verify the kit
@@ -81,7 +81,7 @@ Check these four outcomes separately.
 
 ### Explicit registration for Codex hosts
 
-The verified path uses the [Codex app-server protocol](https://learn.chatgpt.com/docs/app-server) with a **dedicated process** and empty private configuration. A consumer of this protocol can repeat the catalog check without a prompt or account. A regular interactive client may expose a different catalog. The earlier default prompt-rendering check exposed zero skills.
+For explicit registration use the [Codex app-server protocol](https://learn.chatgpt.com/docs/app-server) with a **dedicated process** and empty private configuration. A consumer of this protocol can repeat the catalog check without a prompt or account. A regular interactive client may expose a different catalog. An earlier default prompt-rendering check exposed zero skills. Catalog results alone do not establish prompt contents.
 
 Start an isolated, unauthenticated `codex --no-daemon app-server --stdio --strict-config` with network, unrelated roots, bundled skills, plugins and persistence disabled or isolated by the trusted host. Use a disposable home and state directory. Never start it against your normal settings for this check. Send one JSON message per line, waiting for each response before the next request. Replace `/absolute/project` with the same physical path in both requests, using a JSON encoder.
 
@@ -155,7 +155,21 @@ Use the matching lock for 3.12. Never run a missing setup step without authority
 
 ## Skills CLI
 
-**Optional local route.** The supported conflict check is [Sobiv's local installer](#install-one-skill-or-all-seven). The separate Vercel Skills CLI can overwrite a same-name folder even when it contains untracked work. Do not use it over a populated catalog. Avoid `--all`, which also selects other agents.
+### Install from GitHub
+
+Use a clean, authorized scratch project with an empty catalog and isolated profile. Review the source, the CLI and your network policy first. `npx` may fetch and execute a package. The command contacts external services and the CLI may send installation telemetry. To opt out, set `DISABLE_TELEMETRY=1` and `DO_NOT_TRACK=1` before running it. For no network access use the [checked installer](#install-one-skill-or-all-seven).
+
+```sh
+npx skills add anuragkmr45/Sobiv
+```
+
+Choose all seven [Sobiv skills](../README.md#choose-a-skill), Codex and project scope. Decline unrelated additions. Stop if names, destinations or permissions differ. Avoid `--all`, which can select additional agents. **The CLI can overwrite existing folders, including untracked changes.** The example cart and toolkit utilities require the full source.
+
+We verified the interactive command and a separate Codex-only copy on macOS 26.5.2, Apple Silicon, with Skills CLI 1.13.0, Node.js 24.12.0, npm 11.6.2 and Git 2.50.1. Both matched the seven folders and eleven skill files at [the checked commit](https://github.com/anuragkmr45/Sobiv/commit/62ee70bb6bd3286a80c136b35e388dfd049db853). The shorthand follows a moving source and CLI. Inspect `skills-lock.json`, compare the installed files against your reviewed revision and [check discovery](#check-discovery). A named upgrade to a different release remains unverified.
+
+On 30 December 2026, we found all seven skills in the [Sobiv directory on skills.sh](https://www.skills.sh/anuragkmr45/sobiv) and separately confirmed each name in search under `anuragkmr45/sobiv`. Search results can change. You can install by repository name regardless of ranking. Keep your telemetry preferences and avoid repeated installs to influence the index.
+
+### Use a cached CLI and local source
 
 We checked Skills CLI 1.12.2 using Node.js 24.12.0 and npm 11.6.2 on macOS. Use a reviewed, cached CLI, a trusted local source with exactly seven entries and an isolated, empty project and profile. A normal `npx` invocation can fetch and execute packages. These examples require a prefilled cache and opt out of telemetry. Respect existing security and configuration policies. Do not bypass audit failures.
 
@@ -196,14 +210,6 @@ Check project scope, source, paths, all eleven files and lock status. Local lock
 ```
 
 For a single-skill install, select only that skill for both operations. Inspect the result. Unrelated entries and parents should remain. Stage an upgrade in a separate project and compare the new source and lock. For rollback restore only verified owned entries into empty destinations, using the original source. Never replace a shared lock over unrelated changes. Keep ambiguous states disabled.
-
-### After an authorized GitHub push
-
-The planned source shorthand is `npx skills add anuragkmr45/Sobiv`. Codex selection adds `-a codex`. **Remote acceptance is pending.** First confirm the owner, public visibility, reviewed commit and absence of unexpected workflows. From an empty sandbox with approved network access, list the source with `npx skills@1.12.2 add "anuragkmr45/Sobiv@${SOBIV_COMMIT:?Set the reviewed full commit SHA}" -a codex --list`. A CLI version pin alone does not pin the source.
-
-Compare names, descriptions and registry to that commit. Test the shorthand and Codex-specific path on separate empty destinations, choosing project scope and copies. Stop on unexpected selections, extra roots or permissions. Verify installed digests with the same commit's checked installer. Confirm explicit host discovery separately. Verify a real named update only when a second approved version exists.
-
-Check skills.sh for the owner, repository and seven skills after publication. Indexing can lag and may depend on permitted installation telemetry. Preserve opt-outs. Never generate installs to influence ranking. Add listing links only after verification. No listing, marketplace configuration or usage count is required for local use.
 
 ## Troubleshooting
 

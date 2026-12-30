@@ -1,6 +1,6 @@
 # Standards and client-specific guidance
 
-Consulted on 27 and 28 December 2026. Only the explicit Codex registration described in [installation](INSTALL.md#check-discovery) has local evidence for this distribution. Recheck each client before adoption. The references describe different layers of behavior.
+Consulted on 27 and 28 December 2026. The [installation guide](INSTALL.md#check-discovery) distinguishes explicit registration, project catalog discovery and unverified automatic selection. Recheck each client before adoption. The references describe different layers of behavior.
 
 | Source | What applies here |
 |---|---|

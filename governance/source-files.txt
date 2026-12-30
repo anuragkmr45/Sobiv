@@ -24,6 +24,7 @@ docs/STANDARDS.md
 docs/Setup-Prompt-v3.txt
 docs/TOOL-GUIDE.md
 docs/WORKFLOW-CONTRACTS.md
+docs/assets/cart-flow.svg
 evaluations/MANUAL-FIXTURES.md
 evaluations/README.md
 evaluations/assessment.py
