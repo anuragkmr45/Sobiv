@@ -1,4 +1,5 @@
 .gitattributes
+.github/FUNDING.yml
 .github/ISSUE_TEMPLATE/bug_report.md
 .github/pull_request_template.md
 .github/workflows/quality.yml

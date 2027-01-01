@@ -70,7 +70,9 @@ Start read-only in a sanitized project. Enforce permissions in the host. Guidanc
 
 > 🧡 **All seven skills are free and ad-free.**
 >
-> Voluntary sponsorship would help maintain the tests, keep the guides current and check compatibility with new Codex versions.
+> [Sponsor Sobiv on GitHub →](https://github.com/sponsors/anuragkmr45)
+>
+> Voluntary contributions help maintain the tests, keep the guides current and check compatibility with new Codex versions.
 >
 > Found an edge case like `5` vs `6`? [Contribute a small regression test or a documentation fix →](CONTRIBUTING.md)
 
